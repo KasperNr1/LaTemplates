@@ -1,0 +1,102 @@
+% ----------------------- TODO ---------------------------
+% Diese Daten müssen pro Blatt angepasst werden:
+\newcommand{\NUMBER}{1}
+% Diese Daten müssen einmalig pro Vorlesung angepasst werden:
+\newcommand{\COURSE}{Modellierung und Simulation}
+\newcommand{\TUTOR}{Paul Stahl}
+\newcommand{\EmailA}{robin-leon.schnaiter@student.uni-tuebingen.de}
+\newcommand{\STUDENTA}{1111111: Robin Schnaiter \hfill \href{mailto:\EmailA}{\EmailA}}
+
+\newcommand{\EmailB}{matti-magnus.bos@student.uni-tuebingen.de}
+\newcommand{\STUDENTB}{2222222: Matti Bos \hfill \href{mailto:\EmailB}{\EmailB}}
+\newcommand{\STUDENTC}{}
+\newcommand{\DEADLINE}{01. Januar 2026}
+% ----------------------- TODO ---------------------------
+
+\documentclass[a4paper]{scrartcl}
+
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fancyhdr}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{lastpage}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{polynom}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{forloop}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{fancybox}
+\usepackage{tikz}
+\usepackage{csquotes}
+
+%Größe der Ränder setzen
+\geometry{a4paper,left=3cm, right=3cm, top=3cm, bottom=3cm}
+
+%Kopf- und Fußzeile
+\pagestyle {fancy}
+\fancyhead[L]{Tutor: \TUTOR}
+\fancyhead[C]{\COURSE}
+\fancyhead[R]{\today}
+
+\fancyfoot[L]{}
+\fancyfoot[C]{}
+\fancyfoot[R]{Seite \thepage /\pageref*{LastPage}}
+
+%Formatierung der Überschrift, hier nichts ändern
+\def\header#1#2{
+  \begin{center}
+    {\Large Übungsblatt #1}\\
+    {(Abgabetermin #2)}
+  \end{center}
+}
+
+
+\begin{document}
+
+    \STUDENTA
+
+    \STUDENTB
+    
+\header{Nr. \NUMBER}{\DEADLINE}
+
+
+
+% ----------------------- TODO ---------------------------
+% Hier werden die Aufgaben/Lösungen eingetragen:
+
+\section{Verteilungen}
+\begin{enumerate}
+  \item Aufg1
+  \item 2
+  \item 3
+\end{enumerate}
+
+
+
+\section{Verteilungs- und Dichtefunktion}
+\begin{enumerate}
+  \item Aufg1
+  \item 2
+  \item 3
+  \item 4
+\end{enumerate}
+
+
+\section{Plotting in Python}
+\begin{enumerate}
+  \item Aufg1
+  \item 2
+  \item 3
+  \item 4
+\end{enumerate}
+
+\end{document}

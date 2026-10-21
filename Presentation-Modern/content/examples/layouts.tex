@@ -1,0 +1,47 @@
+\section{Spezielle Folien-Layouts}
+
+\begin{frame}[plain]
+    \frametitle{Folie ohne Kopf- und Fußzeile (plain)}
+
+    Diese Folie wird mit der Option \texttt{[plain]} erstellt.
+    Sie blendet Rahmentitel und Fußzeile komplett aus.
+
+    \vfill
+    \begin{center}
+        \Huge Ideal für eine reine Bild-Folie oder ein Zitat.
+    \end{center}
+    \vfill
+\end{frame}
+
+{ % Lokale Gruppe: Fußzeile für diese eine Folie deaktivieren
+    \setbeamertemplate{footline}{}
+    \begin{frame}{Folie ohne Fußzeile}
+        Die Fußzeile wurde durch lokales Setzen von
+        \texttt{\textbackslash setbeamertemplate\{footline\}\{\}}
+        innerhalb einer \texttt{\{\}}-Gruppe deaktiviert.
+
+        Der Rahmentitel bleibt sichtbar.
+    \end{frame}
+}
+
+\begin{frame}{Spalten-Layout (columns)}
+
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Linke Spalte}
+
+            \begin{itemize}
+                \item Punkt A
+                \item Punkt B
+                \item Punkt C
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Rechte Spalte}
+                Beliebiger Inhalt, z.\,B.\ ein Block,
+                ein Bild oder weiterer Text.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}

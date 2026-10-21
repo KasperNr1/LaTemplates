@@ -1,0 +1,158 @@
+\documentclass[12pt, aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{tikz}
+
+% ================================================================
+%  FARBKONFIGURATION
+%  Nur diese Zeilen ändern, um das gesamte Design anzupassen.
+% ================================================================
+\definecolor{clrAccent}   {HTML}{2563EB}  % Hauptakzentfarbe (Titelbalken, Highlights)
+\definecolor{clrDark}     {HTML}{1E3A8A}  % Dunklere Variante (Titelfolie unten)
+\definecolor{clrText}     {HTML}{111827}  % Haupttextfarbe
+\definecolor{clrMuted}    {HTML}{6B7280}  % Dezente Farbe (Seitenzahlen, Code-Kommentare)
+\definecolor{clrBlockBg}  {HTML}{EFF6FF}  % Hintergrund: block
+\definecolor{clrAlertBg}  {HTML}{FEF2F2}  % Hintergrund: alertblock
+\definecolor{clrExampleBg}{HTML}{F0FDF4}  % Hintergrund: exampleblock
+% ================================================================
+
+% --- Basis-Theme (undekoriert, damit alle Overrides greifen) ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+% --- Schriften ---
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}        {size=\LARGE, series=\bfseries}
+\setbeamerfont{subtitle}     {size=\large}
+\setbeamerfont{author}       {size=\normalsize}
+\setbeamerfont{date}         {size=\small}
+\setbeamerfont{frametitle}   {size=\large,  series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize}
+\setbeamerfont{block title}  {series=\bfseries}
+
+% --- Farben der Beamer-Elemente ---
+\setbeamercolor{normal text}              {fg=clrText,          bg=white}
+\setbeamercolor{alerted text}             {fg=clrAccent}
+\setbeamercolor{structure}                {fg=clrAccent}
+
+\setbeamercolor{title}                    {fg=white}
+\setbeamercolor{subtitle}                 {fg=white!80!clrDark}
+\setbeamercolor{author}                   {fg=white!85!clrDark}
+\setbeamercolor{date}                     {fg=white!70!clrDark}
+
+\setbeamercolor{frametitle}               {fg=white,            bg=clrAccent}
+\setbeamercolor{framesubtitle}            {fg=white!80!clrAccent}
+
+\setbeamercolor{block title}              {fg=clrAccent,        bg=clrBlockBg}
+\setbeamercolor{block body}               {fg=clrText,          bg=clrBlockBg}
+\setbeamercolor{block title alerted}      {fg=white,            bg=red!65!black}
+\setbeamercolor{block body alerted}       {fg=clrText,          bg=clrAlertBg}
+\setbeamercolor{block title example}      {fg=green!35!black,   bg=clrExampleBg}
+\setbeamercolor{block body example}       {fg=clrText,          bg=clrExampleBg}
+
+\setbeamercolor{item}                     {fg=clrAccent}
+\setbeamercolor{subitem}                  {fg=clrAccent}
+\setbeamercolor{subsubitem}               {fg=clrAccent}
+\setbeamercolor{page number in head/foot} {fg=clrMuted}
+
+% --- Itemize-Symbole ---
+\setbeamertemplate{itemize item}     {\small\raise1.5pt\hbox{\textbullet}}
+\setbeamertemplate{itemize subitem}  {\small\raise1.5pt\hbox{--}}
+\setbeamertemplate{itemize subsubitem}{\small\raise1.5pt\hbox{\(\cdot\)}}
+
+% --- Blöcke: flach, kein Schatten ---
+\setbeamertemplate{blocks}[default]
+
+% --- Titelfolie ---
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[overlay, remember picture]
+    \fill[clrDark]   (current page.south west) rectangle (current page.north east);
+    \fill[clrAccent] (current page.north west)
+                     rectangle ([yshift=-0.55\paperheight] current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.10\paperheight}%
+  \hspace{1.2em}%
+  \begin{minipage}[t]{0.84\paperwidth}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}%
+    \vspace{0.5em}%
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+  \end{minipage}%
+  \vfill
+  \hspace{1.2em}%
+  \begin{minipage}[t]{0.84\paperwidth}
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \vspace{0.3em}%
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \end{minipage}%
+  \vspace{0.07\paperheight}%
+}
+
+% --- Rahmentitel ---
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[%
+      wd=\paperwidth, ht=2.6ex, dp=1.4ex,
+      leftskip=1.2em, rightskip=1.2em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\empty\else
+      \hspace{0.5em}%
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       | \insertframesubtitle}%
+    \fi
+  \end{beamercolorbox}%
+}
+
+% --- Fußzeile: Seitenzahl rechts ---
+\setbeamertemplate{footline}{%
+  \hfill
+  \usebeamercolor[fg]{page number in head/foot}%
+  \usebeamerfont{page number in head/foot}%
+  \insertframenumber\,/\,\inserttotalframenumber%
+  \hspace*{1.5em}\vspace*{0.6em}%
+}
+
+% --- Abschnittsfolie (automatisch bei \section eingefügt) ---
+\AtBeginSection[]{%
+  \begin{frame}[plain]%
+    \begin{tikzpicture}[overlay, remember picture]
+      \fill[clrAccent] (current page.south west) rectangle (current page.north east);
+    \end{tikzpicture}%
+    \vfill
+    \centering
+    \begin{beamercolorbox}[sep=14pt, center, wd=0.75\paperwidth]{title}
+      \usebeamerfont{title}\usebeamercolor[fg]{title}\insertsectionhead\par
+    \end{beamercolorbox}%
+    \vfill
+  \end{frame}%
+}
+
+% --- Transparenz bei \pause / Overlays ---
+\setbeamercovered{transparent=15}
+
+% --- Listings (Syntax-Highlighting) ---
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{clrAccent},
+    commentstyle=\color{clrMuted},
+    stringstyle=\color{green!50!black},
+    breaklines=true,
+    showstringspaces=false,
+    frame=single,
+    rulecolor=\color{clrMuted!50!white},
+    captionpos=b,
+    numbers=left,
+    numberstyle=\tiny\color{clrMuted},
+    language=Python
+}
+
+% --- Dokumentinfo ---
+\title{Moderner Beamer-Vortrag}
+\subtitle{Optionaler Untertitel}
+\author{Matti Bos}
+\date{\today}
+% \logo{\includegraphics[height=0.7cm]{images/logo.png}}

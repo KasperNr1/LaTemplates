@@ -1,0 +1,54 @@
+\section{Bilder und Spalten}
+
+\begin{frame}{Ein Bild einfügen}
+    Hier ist ein Bild. Es wird zentriert und auf 35\% der Textbreite skaliert.
+
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.35\textwidth]{example-image-a}
+        \caption{Dies ist eine Bildunterschrift.}
+    \end{figure}
+
+    % 'example-image-a' ist ein Platzhalterbild aus dem 'mwe'-Paket.
+    % Ersetze es durch deinen eigenen Dateipfad.
+\end{frame}
+
+\begin{frame}{Zwei Bilder nebeneinander (Spalten)}
+
+    \begin{columns}[T]
+
+        \begin{column}{0.48\textwidth}
+            \begin{figure}
+                \includegraphics[width=\textwidth]{example-image-b}
+                \caption{Linkes Bild}
+            \end{figure}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{figure}
+                \includegraphics[width=\textwidth]{example-image-c}
+                \caption{Rechtes Bild}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Text neben einem Bild}
+
+    \begin{columns}[c]
+        \begin{column}{0.6\textwidth}
+            Hier steht der Text.
+            \begin{itemize}
+                \item Erklärung Punkt 1
+                \item Erklärung Punkt 2
+                \item Das Bild rechts illustriert diese Punkte.
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.4\textwidth}
+            \begin{figure}
+                \includegraphics[width=\textwidth]{example-image}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
